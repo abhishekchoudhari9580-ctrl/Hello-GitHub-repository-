@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC Services Rate Card</title>
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #0056b3;
+            --success-color: #28a745;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+        .category-container {
+            margin-bottom: 15px;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .service-btn {
+            background-color: #ffffff;
+            color: var(--text-color);
+            cursor: pointer;
+            padding: 18px 20px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background-color 0.3s, color 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .service-btn:hover, .service-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .service-btn::after {
+            content: '+';
+            font-size: 22px;
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+        .service-btn.active::after {
+            transform: rotate(45deg);
+        }
+        .panel {
+            padding: 0 20px;
+            background-color: #fff;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .service-btn.active + .panel {
+            padding: 15px 20px;
+            border-top: 1px solid #e9ecef;
+        }
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .item:last-child {
+            border-bottom: none;
+        }
+        .item-info span {
+            display: block;
+        }
+        .item-name {
+            font-weight: 500;
+            font-size: 16px;
+        }
+        .item-note {
+            font-size: 13px;
+            color: #6c757d;
+            margin-top: 4px;
+        }
+        .price-wrap {
+            text-align: right;
+        }
+        .price {
+            font-weight: bold;
+            color: var(--success-color);
+            font-size: 18px;
+            display: block;
+        }
+        .select-btn {
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 6px;
+            transition: background-color 0.2s;
+        }
+        .select-btn:hover {
+            background-color: #218838;
+        }
+        #order-summary {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #e2e3e5;
+            border-radius: 10px;
+            display: none;
+        }
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>❄️ AC Service Rate Card</h2>
+
+    <!-- 1. AC Services -->
+    <div class="category-container">
+        <button class="service-btn">1. AC Services</button>
+        <div class="panel">
+            <div class="item">
+                <div class="item-info"><span class="item-name">(i) Dry Service</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹279</span>
+                    <button class="select-btn" onclick="addService('Dry Service', 279)">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">(ii) Wet Service</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹549</span>
+                    <button class="select-btn" onclick="addService('Wet Service', 549)">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">(iii) Jet Service</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹649</span>
+                    <button class="select-btn" onclick="addService('Jet Service', 649)">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">(iv) Dismantle AC Service</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹1449</span>
+                    <button class="select-btn" onclick="addService('Dismantle AC Service', 1449)">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. AC Dismantle / Uninstallation -->
+    <div class="category-container">
+        <button class="service-btn">2. AC Dismantle / Uninstallation</button>
+        <div class="panel">
+            <div class="item">
+                <div class="item-info"><span class="item-name">Window AC</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹549</span>
+                    <button class="select-btn" onclick="addService('Window AC Dismantle', 549)">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Split AC</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹649</span>
+                    <button class="select-btn" onclick="addService('Split AC Dismantle', 649)">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. AC Installation Charge -->
+    <div class="category-container">
+        <button class="service-btn">3. AC Installation Charge</button>
+        <div class="panel">
+            <div class="item">
+                <div class="item-info"><span class="item-name">Split AC</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹1449</span>
+                    <button class="select-btn" onclick="addService('Split AC Installation', 1449)">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Window AC</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹599 - ₹699</span>
+                    <button class="select-btn" onclick="addService('Window AC Installation', '599-699')">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. AC Gas Services -->
+    <div class="category-container">
+        <button class="service-btn">4. AC Gas Services</button>
+        <div class="panel">
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Gas Leakage Repair</span>
+                    <span class="item-note">After checking</span>
+                </div>
+                <div class="price-wrap">
+                    <span class="price">₹400+</span>
+                    <button class="select-btn" onclick="addService('Gas Leakage Repair', 'After checking')">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Gas Top-up</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹1000 - ₹1400</span>
+                    <button class="select-btn" onclick="addService('Gas Top-up', '1000-1400')">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Complete Gas Filling</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹2000 - ₹3600</span>
+                    <button class="select-btn" onclick="addService('Complete Gas Filling', '2000-3600')">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info"><span class="item-name">Gas Checking</span></div>
+                <div class="price-wrap">
+                    <span class="price">₹300 - ₹500</span>
+                    <button class="select-btn" onclick="addService('Gas Checking', '300-500')">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. AC Repair Services -->
+    <div class="category-container">
+        <button class="service-btn">5. AC Repair Services</button>
+        <div class="panel">
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">AC Repair & Inspection</span>
+                    <span class="item-note">Starts from ₹400</span>
+                </div>
+                <div class="price-wrap">
+                    <span class="price">₹400+</span>
+                    <button class="select-btn" onclick="addService('AC Repair Services', '400+')">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. AC Shifting Services -->
+    <div class="category-container">
+        <button class="service-btn">6. AC Shifting Services</button>
+        <div class="panel">
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Split AC Shifting</span>
+                    <span class="item-note">Extra charge for wide copper pipe</span>
+                </div>
+                <div class="price-wrap">
+                    <span class="price">₹2000</span>
+                    <button class="select-btn" onclick="addService('Split AC Shifting', 2000)">Select</button>
+                </div>
+            </div>
+            <div class="item">
+                <div class="item-info">
+                    <span class="item-name">Window AC Shifting</span>
+                    <span class="item-note">Extra charge for wide copper pipe</span>
+                </div>
+                <div class="price-wrap">
+                    <span class="price">₹1199</span>
+                    <button class="select-btn" onclick="addService('Window AC Shifting', 1199)">Select</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="order-summary">
+        <h3>Selected Services:</h3>
+        <div id="summary-list"></div>
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.service-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            const currentActive = document.querySelector('.service-btn.active');
+            if (currentActive && currentActive !== button) {
+                currentActive.classList.remove('active');
+            }
+            button.classList.toggle('active');
+        });
+    });
+
+    const selectedServices = [];
+
+    function addService(name, price) {
+        selectedServices.push({ name, price });
+        const summaryDiv = document.getElementById('order-summary');
+        const listDiv = document.getElementById('summary-list');
+        
+        summaryDiv.style.display = 'block';
+        
+        const newEntry = document.createElement('div');
+        newEntry.className = 'summary-item';
+        newEntry.innerHTML = `<span>${name}</span><strong>₹${price}</strong>`;
+        listDiv.appendChild(newEntry);
+        
+        alert(name + " को चुन लिया गया है!");
+    }
+</script>
+
+</body>
+</html>
